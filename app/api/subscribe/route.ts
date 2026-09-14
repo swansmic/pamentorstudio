@@ -58,17 +58,16 @@ function buildSubscriberHtml(firstName: string): string {
       Hi ${escapedFirst},
     </p>
     <p style="font-size:16px;line-height:1.7;margin:0 0 20px;">
-      Thanks for signing up to stay updated. You will hear from me
+      Thanks for signing up to stay updated. You will hear from us
       periodically with admissions insights, application timing guidance,
       and updates that are relevant to your PA journey.
     </p>
     <p style="font-size:16px;line-height:1.7;margin:0 0 32px;">
-      I&rsquo;m glad to have you here.
+      We&rsquo;re glad to have you here.
     </p>
 
     <p style="font-size:15px;line-height:1.75;margin:0 0 4px;">Warmly,</p>
-    <p style="font-size:15px;font-weight:600;margin:0 0 2px;">Michelle Strange, DMSc, PA-C, RDCS</p>
-    <p style="font-size:13px;color:#888;margin:0;">Founder, PA Mentor Studio</p>
+    <p style="font-size:15px;font-weight:600;margin:0;">The PA Mentor Studio Team</p>
   </div>
 
   <div style="background:#f5f4f0;border-top:1px solid #e5e7eb;padding:20px 32px;">
@@ -86,15 +85,14 @@ function buildSubscriberText(firstName: string): string {
   return [
     `Hi ${firstName},`,
     "",
-    "Thanks for signing up to stay updated. You will hear from me periodically",
+    "Thanks for signing up to stay updated. You will hear from us periodically",
     "with admissions insights, application timing guidance, and updates that",
     "are relevant to your PA journey.",
     "",
-    "I'm glad to have you here.",
+    "We're glad to have you here.",
     "",
     "Warmly,",
-    "Michelle Strange, DMSc, PA-C, RDCS",
-    "Founder, PA Mentor Studio",
+    "The PA Mentor Studio Team",
     "",
     "---",
     "You received this email because you signed up for admissions updates at pamentorstudio.com.",

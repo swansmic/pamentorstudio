@@ -104,12 +104,11 @@ function buildRegistrantHtml(firstName: string): string {
     </ul>
 
     <p style="font-size:15px;line-height:1.75;margin:0 0 32px;">
-      I hope you find it valuable.
+      We hope you find it valuable.
     </p>
 
     <p style="font-size:15px;line-height:1.75;margin:0 0 4px;">Warmly,</p>
-    <p style="font-size:15px;font-weight:600;margin:0 0 2px;">Michelle Strange, DMSc, PA-C, RDCS</p>
-    <p style="font-size:13px;color:#888;margin:0;">Founder, PA Mentor Studio</p>
+    <p style="font-size:15px;font-weight:600;margin:0;">The PA Mentor Studio Team</p>
   </div>
 
   <!-- Footer -->
@@ -141,11 +140,10 @@ function buildRegistrantText(firstName: string): string {
     "- The seven mistakes admissions committees commonly see",
     "- How successful applicants build a more strategic application",
     "",
-    "I hope you find it valuable.",
+    "We hope you find it valuable.",
     "",
     "Warmly,",
-    "Michelle Strange, DMSc, PA-C, RDCS",
-    "Founder, PA Mentor Studio",
+    "The PA Mentor Studio Team",
     "",
     "---",
     "You received this email because you registered for the PA Mentor Studio masterclass at pamentorstudio.com.",

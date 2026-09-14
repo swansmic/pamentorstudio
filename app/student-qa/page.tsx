@@ -343,7 +343,7 @@ export default function StudentQaPage() {
             </div>
             <Image
               src="/images/pre-pa-fears.png"
-              alt="10 Common Pre-PA Fears and how Dr. Strange addresses them through coaching: not knowing where to start, starting too late, a weak GPA or prerequisites, clinical experience that isn't meaningful enough, difficulty finding shadowing, not knowing what admissions committees want, an unclear story, fear of scrambling at the last minute, wanting a personalized rather than generic service, and wanting to grow as an applicant rather than have the work done for you."
+              alt="10 Common Pre-PA Fears and how PA Mentor Studio addresses them through coaching: not knowing where to start, starting too late, a weak GPA or prerequisites, clinical experience that isn't meaningful enough, difficulty finding shadowing, not knowing what admissions committees want, an unclear story, fear of scrambling at the last minute, wanting a personalized rather than generic service, and wanting to grow as an applicant rather than have the work done for you."
               width={1440}
               height={1800}
               className="w-full max-w-[460px] h-auto rounded border border-border md:ml-auto"

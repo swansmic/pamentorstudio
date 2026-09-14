@@ -143,99 +143,46 @@ export default function HomePage() {
 
       {/* Credibility */}
       <section className="py-20 md:py-28 border-b border-border bg-muted/40">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-12 items-start">
-            <div className="max-w-[240px]">
-              <Image
-                src="/images/michelle.jpg"
-                alt="Michelle Strange, DMSc, PA-C, RDCS"
-                width={480}
-                height={640}
-                className="w-full h-auto rounded"
-              />
-              <div className="mt-8 space-y-6">
-                {[
-                  {
-                    stat: "3,000+",
-                    label:
-                      "PA school applications reviewed as an admissions committee chair",
-                  },
-                  {
-                    stat: "PA Educator",
-                    label: "Since 2019",
-                  },
-                  {
-                    stat: "PAEA Speaker",
-                    label: "Presented on admissions factors at the PAEA Regional Meeting",
-                  },
-                  {
-                    stat: "Longitudinal",
-                    label:
-                      "Mentorship across 1, 2, and 3-year structures, not one-time reviews",
-                  },
-                ].map((item) => (
-                  <div key={item.stat} className="border-l-2 border-accent pl-4">
-                    <p className="font-heading text-lg font-semibold text-foreground mb-1">
-                      {item.stat}
-                    </p>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-8 pt-6 border-t border-border">
-                <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-2">
-                  Published Research
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                stat: "3,000+",
+                label:
+                  "PA school applications reviewed as an admissions committee chair",
+              },
+              {
+                stat: "PA Educator",
+                label: "Since 2019",
+              },
+              {
+                stat: "PAEA Speaker",
+                label: "Presented on admissions factors at the PAEA Regional Meeting",
+              },
+              {
+                stat: "Longitudinal",
+                label:
+                  "Mentorship across 1, 2, and 3-year structures, not one-time reviews",
+              },
+            ].map((item) => (
+              <div key={item.stat} className="border-l-2 border-accent pl-4">
+                <p className="font-heading text-lg font-semibold text-foreground mb-1">
+                  {item.stat}
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Strange M.{" "}
-                  <em>Diagnosis and Outcomes: Point-of-Care Ultrasound Utilization in the Emergency Department.</em>{" "}
-                  University of Lynchburg DMSc Doctoral Project Assignment Repository. 2021; 3(1).
+                  {item.label}
                 </p>
               </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-5">
-                Meet Dr. Michelle Strange
-              </p>
-              <h2 className="font-heading text-3xl md:text-4xl font-semibold text-foreground leading-tight mb-6">
-                Insight earned from the inside.
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE) is a board-certified Physician Associate, educator, and admissions leader dedicated to helping future PAs navigate the admissions process with clarity and confidence.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                With clinical experience in cardiology and a career in physician associate education since 2019, Dr. Strange brings a unique perspective that bridges clinical practice, higher education, and admissions. She has served for years as an Admissions Committee Chair, reviewing more than 3,000 PA school applications and participating in countless admissions decisions across multiple application cycles.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                Her expertise extends beyond the admissions committee. Dr. Strange has presented at the Physician Assistant Education Association (PAEA) Regional Meeting on admissions factors, sharing evidence-informed approaches to holistic applicant review and the characteristics that contribute to successful candidates. In 2025, she was also featured as a speaker at{" "}
-                <a
-                  href="https://www.gvsu.edu/gvnext/2025/gvsu-faculty-researchers-highlight-ais-role-in-future-of-medicine.htm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
-                >
-                  GVSU&apos;s GR Tech Week
-                </a>
-                , discussing AI&apos;s role in the future of medicine.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                She has also published research on point-of-care ultrasound utilization and diagnostic outcomes in the emergency department.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-4">
-                PA Mentor Studio was created to provide applicants with mentorship grounded in firsthand experience. Rather than focusing on shortcuts or application &ldquo;hacks,&rdquo; Dr. Strange helps applicants understand how admissions committees evaluate academic preparation, clinical experiences, professionalism, leadership, service, and personal growth, empowering them to build authentic, competitive applications.
-              </p>
-              <Link
-                href="/about"
-                className="text-sm text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
-              >
-                More about the founder
-              </Link>
-
-            </div>
+            ))}
           </div>
+          <p className="mt-10 text-center">
+            <Link
+              href="/about"
+              className="text-sm text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+            >
+              More about PA Mentor Studio
+            </Link>
+          </p>
         </div>
       </section>
 

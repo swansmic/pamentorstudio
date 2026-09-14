@@ -7,7 +7,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "Stay Updated",
   description:
-    "Sign up to receive admissions insights and updates directly from Michelle Strange, DMSc, PA-C, RDCS, founder of PA Mentor Studio.",
+    "Sign up to receive admissions insights and updates directly from PA Mentor Studio.",
   path: "/updates",
 });
 
@@ -17,7 +17,7 @@ export default function UpdatesPage() {
       <PageHeader
         label="Stay Updated"
         title="Admissions insight, sent directly to your inbox."
-        description="Enter your email to receive periodic updates on PA school admissions, application timing, and guidance from Michelle Strange, straight from someone who has sat on the other side of the process."
+        description="Enter your email to receive periodic updates on PA school admissions, application timing, and guidance straight from someone who has sat on the other side of the process."
       />
 
       <ContentSection narrow>

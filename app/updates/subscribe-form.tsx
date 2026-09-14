@@ -40,7 +40,7 @@ export function SubscribeForm() {
         </p>
         <p className="text-muted-foreground leading-relaxed">
           Thank you for signing up. Keep an eye on your inbox, including
-          your spam folder, for admissions updates from Michelle.
+          your spam folder, for admissions updates from PA Mentor Studio.
         </p>
       </div>
     );

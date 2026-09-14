@@ -41,8 +41,8 @@ export default function MasterclassWatchPage() {
           </div>
 
           <p className="text-sm text-muted-foreground mt-6 text-center">
-            Presented by Michelle Strange, DMSc, PA-C, RDCS &middot; PA
-            Educator &middot; Admissions Chair
+            Presented by PA Mentor Studio &middot; PA Educator &middot;
+            Admissions Chair
           </p>
         </div>
       </section>
@@ -57,9 +57,9 @@ export default function MasterclassWatchPage() {
             Ready to Take the Next Step?
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl mx-auto">
-            Applications for PA Mentor Studio are now open. Work with Michelle
-            directly to build your application with purpose and strategy, guided
-            by someone who has reviewed more than 3,000 applications and sat on
+            Applications for PA Mentor Studio are now open. Build your
+            application with purpose and strategy, guided by an admissions
+            chair who has reviewed more than 3,000 applications and sat on
             the other side of the table.
           </p>
           <ApplyButton />

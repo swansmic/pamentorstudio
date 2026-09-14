@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { RegisterForm } from "./register-form";
 import { InfoAccordion } from "@/components/masterclass/info-accordion";
 
 export const metadata: Metadata = {
   title: "What Admissions Committees Really Look For | Free Masterclass",
   description:
-    "Discover the seven mistakes that cause qualified PA applicants to get overlooked. Free masterclass from Michelle Strange, DMSc, PA-C, RDCS, admissions chair and reviewer of 3,000+ PA applications.",
+    "Discover the seven mistakes that cause qualified PA applicants to get overlooked. Free masterclass from an admissions chair and reviewer of 3,000+ PA applications.",
   robots: { index: true, follow: true },
   openGraph: {
     title: "What Admissions Committees Really Look For | Free Masterclass",
     description:
-      "Discover the seven mistakes that cause qualified PA applicants to get overlooked. Free masterclass presented by Michelle Strange, DMSc, PA-C, RDCS.",
+      "Discover the seven mistakes that cause qualified PA applicants to get overlooked. Free masterclass presented by an admissions chair and reviewer of 3,000+ PA applications.",
     type: "website",
   },
 };
@@ -146,9 +145,6 @@ export default function MasterclassPage() {
               </p>
               <div className="border-l-2 border-accent pl-5">
                 <p className="font-medium text-foreground text-sm">
-                  Michelle Strange, DMSc, PA-C, RDCS
-                </p>
-                <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
                   PA Educator &middot; Admissions Chair &middot; Reviewer of
                   3,000+ PA Applications
                 </p>
@@ -261,77 +257,6 @@ export default function MasterclassPage() {
             >
               Watch the Free Training
             </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── ABOUT MICHELLE ─── */}
-      <section className="py-20 md:py-28 border-b border-border">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-12 items-start">
-            <div className="max-w-[240px]">
-              <Image
-                src="/images/michelle.jpg"
-                alt="Michelle Strange, DMSc, PA-C, RDCS, founder of PA Mentor Studio"
-                width={480}
-                height={640}
-                className="w-full h-auto rounded"
-                priority
-              />
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-5">
-                Meet Your Instructor
-              </p>
-              <h2 className="font-heading text-3xl md:text-4xl font-semibold text-foreground leading-tight mb-1">
-                Michelle Strange
-              </h2>
-              <p className="text-muted-foreground text-sm mb-8">
-                DMSc, PA-C, RDCS
-              </p>
-
-              <div className="space-y-4 text-muted-foreground leading-relaxed mb-10">
-                <p>
-                  PA educator, admissions chair, and founder of PA Mentor Studio.
-                </p>
-                <p>
-                  After reviewing more than 3,000 PA school applications and
-                  participating in admissions decisions, Michelle has seen
-                  firsthand why some applicants stand out while others are
-                  overlooked, and it rarely comes down to what most students
-                  assume.
-                </p>
-                <p>
-                  She created this training to help aspiring PA students better
-                  understand the admissions process and build applications with
-                  purpose and strategy, grounded in what committees are actually
-                  looking for.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {[
-                  {
-                    stat: "3,000+",
-                    label: "PA school applications reviewed as admissions chair",
-                  },
-                  {
-                    stat: "Longitudinal",
-                    label: "Mentorship structures built for the full admissions journey",
-                  },
-                ].map((item) => (
-                  <div key={item.stat} className="border-l-2 border-accent pl-5">
-                    <p className="font-heading text-xl font-semibold text-foreground mb-1">
-                      {item.stat}
-                    </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>

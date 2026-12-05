@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   const body = (
     <>
-      <div className="relative aspect-[4/5] bg-muted border-b border-border overflow-hidden">
+      <div className="relative aspect-[4/5] bg-mist border-b border-powder/60 overflow-hidden">
         {product.cover ? (
           <Image
             src={product.cover.src}
@@ -25,12 +25,14 @@ export function ProductCard({ product }: { product: Product }) {
           />
         ) : (
           <div
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4"
             aria-hidden
           >
-            <span className="font-heading text-2xl text-muted-foreground">
+            <span className="h-px w-12 bg-powder" />
+            <span className="font-heading text-2xl text-navy">
               {product.collection}
             </span>
+            <span className="h-px w-12 bg-powder" />
           </div>
         )}
       </div>
@@ -39,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
           {product.collection} · {product.format}
         </p>
-        <h3 className="font-heading text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+        <h3 className="font-heading text-xl font-semibold text-navy mb-3 group-hover:underline underline-offset-4 decoration-powder">
           {product.title}
         </h3>
         <p className="text-muted-foreground text-sm leading-relaxed mb-6">
@@ -53,10 +55,12 @@ export function ProductCard({ product }: { product: Product }) {
                   ? priceFormatter.format(product.price)
                   : ""}
               </span>
-              <span className="text-sm text-primary">View resource →</span>
+              <span className="inline-flex items-center px-4 py-2 rounded bg-primary text-primary-foreground text-sm font-medium group-hover:bg-navy transition-colors">
+                View resource
+              </span>
             </>
           ) : (
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground border border-border rounded-sm px-2 py-1">
+            <span className="text-xs font-semibold uppercase tracking-wider text-navy bg-mist border border-powder rounded-sm px-2 py-1">
               Coming soon
             </span>
           )}
@@ -66,13 +70,13 @@ export function ProductCard({ product }: { product: Product }) {
   );
 
   const cardClass =
-    "group flex flex-col border border-border rounded bg-card overflow-hidden";
+    "group flex flex-col border border-border rounded bg-white overflow-hidden";
 
   if (isAvailable) {
     return (
       <Link
         href={product.href!}
-        className={`${cardClass} hover:border-primary/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring`}
+        className={`${cardClass} hover:border-studio-blue transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring`}
       >
         {body}
       </Link>

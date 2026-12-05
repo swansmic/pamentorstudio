@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  BookOpen,
   BookOpenCheck,
+  Brain,
+  BriefcaseMedical,
   Clock,
   GraduationCap,
   Lightbulb,
   Route,
   Stethoscope,
+  type LucideIcon,
 } from "lucide-react";
 import { learningPathways } from "@/data/pathways";
 import { getFeaturedProducts } from "@/data/products";
@@ -61,11 +65,18 @@ const jsonLd = {
 };
 
 const primaryButtonClass =
-  "inline-flex items-center justify-center px-6 py-3.5 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring";
+  "inline-flex items-center justify-center px-6 py-3.5 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring";
 const secondaryButtonClass =
-  "inline-flex items-center justify-center px-6 py-3.5 border border-border bg-background text-foreground text-sm font-medium rounded hover:border-primary/40 hover:text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring";
+  "inline-flex items-center justify-center px-6 py-3.5 border border-navy bg-transparent text-navy text-sm font-medium rounded hover:bg-mist transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring";
 const eyebrowClass =
   "text-xs font-semibold uppercase tracking-widest text-muted-foreground";
+
+const pathwayIcons: Record<string, LucideIcon> = {
+  ready: BookOpen,
+  thrive: Brain,
+  practice: Stethoscope,
+  launch: BriefcaseMedical,
+};
 
 const valueProps = [
   {
@@ -120,7 +131,8 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-6">
           <p className={`${eyebrowClass} mb-6`}>Education Beyond the Classroom</p>
           <h1 className="font-heading text-5xl md:text-6xl lg:text-7xl font-semibold text-foreground leading-tight max-w-4xl mb-8">
-            Learn with purpose. Practice with confidence.
+            <span className="block">Learn with purpose.</span>
+            <span className="block text-navy">Practice with confidence.</span>
           </h1>
           <div className="space-y-5 max-w-2xl mb-12">
             <p className="text-xl text-muted-foreground leading-relaxed">
@@ -152,7 +164,7 @@ export default function HomePage() {
       {/* 2. Educational pathways */}
       <section
         id="pathways"
-        className="py-20 md:py-28 border-b border-border scroll-mt-16"
+        className="py-20 md:py-28 bg-mist scroll-mt-16"
       >
         <div className="max-w-6xl mx-auto px-6">
           <div className="mb-14">
@@ -167,24 +179,32 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {learningPathways.map((pathway) => (
+            {learningPathways.map((pathway) => {
+              const PathwayIcon = pathwayIcons[pathway.slug] ?? BookOpen;
+              return (
               <article
                 key={pathway.slug}
                 id={pathway.slug}
                 aria-labelledby={`${pathway.slug}-title`}
-                className="flex flex-col border border-border rounded bg-card p-8 scroll-mt-24"
+                className="flex flex-col border border-powder rounded bg-white p-8 scroll-mt-24"
               >
-                <p className={`${eyebrowClass} mb-4`}>{pathway.name}</p>
+                <span
+                  aria-hidden
+                  className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-full bg-mist text-navy"
+                >
+                  <PathwayIcon size={20} strokeWidth={1.5} />
+                </span>
+                <p className={`${eyebrowClass} mb-3`}>{pathway.name}</p>
                 <h3
                   id={`${pathway.slug}-title`}
-                  className="font-heading text-xl font-semibold text-foreground mb-3"
+                  className="font-heading text-xl font-semibold text-navy mb-3"
                 >
                   {pathway.audience}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed mb-6">
                   {pathway.description}
                 </p>
-                <div className="mt-auto border-l-2 border-accent pl-4">
+                <div className="mt-auto border-l-2 border-studio-blue pl-4">
                   <p className="text-xs font-semibold text-foreground mb-1">
                     Topics
                   </p>
@@ -193,7 +213,8 @@ export default function HomePage() {
                   </p>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -220,7 +241,7 @@ export default function HomePage() {
 
           <ClinicianFramework />
 
-          <p className="font-heading text-xl md:text-2xl text-foreground leading-relaxed text-center max-w-3xl mx-auto mt-14">
+          <p className="font-heading text-xl md:text-2xl text-navy leading-relaxed text-center max-w-3xl mx-auto mt-14">
             Our goal is not simply to help you get through PA school. It is to
             help you become a more capable, intentional, and confident
             clinician.
@@ -246,7 +267,7 @@ export default function HomePage() {
                 <Icon
                   size={24}
                   strokeWidth={1.5}
-                  className="text-accent mb-4"
+                  className="text-studio-blue mb-4"
                   aria-hidden
                 />
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-2">
@@ -262,16 +283,16 @@ export default function HomePage() {
       </section>
 
       {/* 6. Professional credibility */}
-      <section className="py-20 md:py-28 border-b border-border bg-muted/40">
-        <div className="max-w-5xl mx-auto px-6">
+      <section className="py-16 md:py-20 bg-mist">
+        <div className="max-w-5xl mx-auto px-6 pb-16 md:pb-20 border-b border-powder">
           <h2 className="sr-only">Professional credentials</h2>
           <ul
             role="list"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {credentials.map((item) => (
-              <li key={item.stat} className="border-l-2 border-accent pl-4">
-                <p className="font-heading text-lg font-semibold text-foreground mb-1">
+              <li key={item.stat} className="border-l-2 border-studio-blue pl-4">
+                <p className="font-heading text-lg font-semibold text-navy mb-1">
                   {item.stat}
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
@@ -284,7 +305,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Founder introduction */}
-      <section className="py-20 md:py-28 border-b border-border">
+      <section className="pb-20 md:pb-28 bg-mist">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-12 items-start">
             <div className="max-w-[240px]">
@@ -302,7 +323,7 @@ export default function HomePage() {
               <h2 className="font-heading text-3xl md:text-4xl font-semibold text-foreground leading-tight mb-6">
                 Designed by an educator. Built for future clinicians.
               </h2>
-              <p className="font-heading text-lg font-semibold text-foreground">
+              <p className="font-heading text-lg font-semibold text-navy">
                 Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)
               </p>
               <p className="text-sm text-muted-foreground mb-6">
@@ -333,7 +354,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/about"
-                className="text-sm text-primary underline underline-offset-2 hover:text-primary/80 transition-colors"
+                className="text-sm text-navy underline underline-offset-2 hover:text-primary transition-colors"
               >
                 Learn More About the Founder
               </Link>
@@ -343,15 +364,15 @@ export default function HomePage() {
       </section>
 
       {/* 8. Philosophy quote */}
-      <section className="py-20 md:py-28 border-b border-border">
+      <section className="py-20 md:py-28 bg-primary">
         <div className="max-w-3xl mx-auto px-6">
-          <blockquote className="border-l-2 border-accent pl-8">
-            <p className="font-heading text-2xl md:text-3xl text-foreground leading-relaxed italic mb-6">
+          <blockquote className="border-l-2 border-powder pl-8">
+            <p className="font-heading text-2xl md:text-3xl text-primary-foreground leading-relaxed italic mb-6">
               &ldquo;The goal of PA education is not simply to know more
               medicine. It is to understand how to use that knowledge to care
               for patients.&rdquo;
             </p>
-            <footer className="text-sm text-muted-foreground">
+            <footer className="text-sm text-powder">
               PA Mentor Studio
             </footer>
           </blockquote>
@@ -361,7 +382,7 @@ export default function HomePage() {
       {/* 9. Newsletter */}
       <section
         id="newsletter"
-        className="py-20 md:py-28 border-b border-border bg-muted/40 scroll-mt-16"
+        className="py-20 md:py-28 bg-mist scroll-mt-16"
       >
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <div>
@@ -392,6 +413,7 @@ export default function HomePage() {
         body="Wherever you are in your PA journey, find resources designed to help you move forward with greater understanding, purpose, and confidence."
         ctaLabel="Explore Educational Resources"
         ctaHref="#resources"
+        variant="brand"
       />
     </>
   );

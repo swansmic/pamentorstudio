@@ -41,10 +41,11 @@ export function ClinicianFramework() {
         aria-hidden
         focusable="false"
       >
+        <circle cx={CX} cy={CY} r={255} className="fill-mist" />
         <polygon
           points={hexPoints}
-          className="fill-none stroke-accent/40"
-          strokeWidth={1.5}
+          className="fill-none stroke-powder"
+          strokeWidth={2}
         />
         {nodes.map((n) => (
           <line
@@ -53,7 +54,7 @@ export function ClinicianFramework() {
             y1={CY}
             x2={n.x}
             y2={n.y}
-            className="stroke-border"
+            className="stroke-studio-blue"
             strokeWidth={1.5}
           />
         ))}
@@ -83,12 +84,12 @@ export function ClinicianFramework() {
                 cx={n.x}
                 cy={n.y}
                 r={NODE_R}
-                className="fill-card stroke-accent"
-                strokeWidth={1.5}
+                className="fill-white stroke-powder"
+                strokeWidth={2}
               />
               <text
                 textAnchor="middle"
-                className="fill-foreground font-sans"
+                className="fill-navy font-sans"
                 fontSize={13}
                 fontWeight={600}
               >
@@ -103,7 +104,7 @@ export function ClinicianFramework() {
         })}
       </svg>
 
-      <div className="md:sr-only">
+      <div className="md:sr-only bg-mist rounded p-4">
         <p className="font-heading text-xl font-semibold text-primary-foreground bg-primary rounded px-6 py-5 text-center mb-4">
           {CENTER_LABEL}
         </p>
@@ -112,7 +113,7 @@ export function ClinicianFramework() {
           {AREAS.map((area) => (
             <li
               key={area.label}
-              className="border border-accent/60 rounded bg-card px-4 py-3 text-center text-sm font-semibold text-foreground"
+              className="border border-powder rounded bg-white px-4 py-3 text-center text-sm font-semibold text-navy"
             >
               {area.label}
             </li>

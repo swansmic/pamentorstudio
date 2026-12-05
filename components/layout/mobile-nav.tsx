@@ -17,6 +17,9 @@ export function MobileNav({ items, cta }: MobileNavProps) {
   const pathname = usePathname();
 
   const close = () => setIsOpen(false);
+  const isActive = (href: string) =>
+    !href.includes("#") &&
+    (pathname === href || (href !== "/" && pathname.startsWith(href + "/")));
 
   return (
     <div className="lg:hidden">
@@ -26,7 +29,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
         aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-expanded={isOpen}
         aria-controls="mobile-nav-menu"
-        className="p-2 -mr-2 text-foreground hover:text-primary transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
+        className="p-2 -mr-2 text-foreground hover:text-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
       >
         {isOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
       </button>
@@ -51,28 +54,28 @@ export function MobileNav({ items, cta }: MobileNavProps) {
                   <Link
                     href={item.href}
                     onClick={close}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "block px-6 py-3 text-sm font-medium transition-colors hover:text-primary hover:bg-muted",
-                      pathname === item.href ||
-                        (item.href !== "/" && pathname.startsWith(item.href + "/"))
-                        ? "text-primary"
-                        : "text-foreground"
+                      "block px-6 py-3 text-sm font-medium border-l-2 transition-colors hover:text-navy hover:bg-mist",
+                      isActive(item.href)
+                        ? "text-navy border-studio-blue"
+                        : "text-foreground border-transparent"
                     )}
                   >
                     {item.label}
                   </Link>
                 )}
                 {item.children && (
-                  <ul role="list" className="bg-muted/40">
+                  <ul role="list" className="bg-mist/50">
                     {item.children.map((child) => (
                       <li key={child.href}>
                         <Link
                           href={child.href}
                           onClick={close}
                           className={cn(
-                            "block px-10 py-2.5 text-sm transition-colors hover:text-primary",
+                            "block px-10 py-2.5 text-sm transition-colors hover:text-navy",
                             pathname === child.href
-                              ? "text-primary font-medium"
+                              ? "text-navy font-medium"
                               : "text-muted-foreground"
                           )}
                         >
@@ -88,7 +91,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
               <Link
                 href={cta.href}
                 onClick={close}
-                className="block w-full text-center py-2.5 px-4 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                className="block w-full text-center py-2.5 px-4 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
               >
                 {cta.label}
               </Link>

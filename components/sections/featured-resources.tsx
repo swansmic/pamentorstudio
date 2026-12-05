@@ -35,11 +35,11 @@ export function FeaturedResources({ products, id = "resources" }: FeaturedResour
             ))}
           </div>
         ) : (
-          <div className="border border-dashed border-border rounded bg-card p-10 md:p-14 text-center">
+          <div className="border border-dashed border-powder rounded bg-white p-10 md:p-14 text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
               Coming soon
             </p>
-            <p className="font-heading text-2xl text-foreground mb-4">
+            <p className="font-heading text-2xl text-navy mb-4">
               Our first resources are in development.
             </p>
             <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto mb-8">
@@ -49,7 +49,7 @@ export function FeaturedResources({ products, id = "resources" }: FeaturedResour
             </p>
             <Link
               href="#newsletter"
-              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+              className="inline-flex items-center justify-center px-6 py-3 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
             >
               Join the Studio
             </Link>

@@ -3,9 +3,14 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { headerCta, navItems } from "@/data/navigation";
 import { MobileNav } from "./mobile-nav";
+import { NavLink } from "./nav-link";
 
 const navLinkClass =
-  "text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm";
+  "text-sm text-muted-foreground hover:text-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm";
+
+// Active page: Academic Navy plus an underline, so state is not shown by color alone.
+const activeNavClass =
+  "text-navy font-medium underline decoration-studio-blue decoration-2 underline-offset-[6px]";
 
 export function SiteHeader() {
   return (
@@ -71,7 +76,7 @@ export function SiteHeader() {
                         <li key={child.href}>
                           <Link
                             href={child.href}
-                            className="block px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                            className="block px-4 py-2 text-sm text-muted-foreground hover:text-navy hover:bg-mist transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
                           >
                             {child.label}
                           </Link>
@@ -84,9 +89,14 @@ export function SiteHeader() {
             }
 
             return (
-              <Link key={item.href} href={item.href} className={navLinkClass}>
+              <NavLink
+                key={item.href}
+                href={item.href}
+                className={navLinkClass}
+                activeClassName={activeNavClass}
+              >
                 {item.label}
-              </Link>
+              </NavLink>
             );
           })}
         </nav>
@@ -94,7 +104,7 @@ export function SiteHeader() {
         <div className="hidden lg:flex items-center">
           <Link
             href={headerCta.href}
-            className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded hover:bg-navy transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
             {headerCta.label}
           </Link>

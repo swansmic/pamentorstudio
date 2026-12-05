@@ -279,6 +279,8 @@ export default function TermsPage() {
             If you have questions regarding these Terms, please contact:
           </p>
           <p className="leading-relaxed">
+            Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)
+            <br />
             PA Mentor Studio
             <br />
             Email: <a href="mailto:michelle@pamentorstudio.com">michelle@pamentorstudio.com</a>

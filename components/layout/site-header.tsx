@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { navItems } from "@/data/navigation";
+import { ChevronDown } from "lucide-react";
+import { headerCta, navItems } from "@/data/navigation";
 import { MobileNav } from "./mobile-nav";
+
+const navLinkClass =
+  "text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm";
 
 export function SiteHeader() {
   return (
@@ -26,30 +30,77 @@ export function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden md:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-6"
           aria-label="Main navigation"
         >
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring rounded-sm"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            if (item.comingSoon) {
+              return (
+                <span
+                  key={item.href}
+                  className="inline-flex items-center gap-1.5 text-sm text-muted-foreground/70 cursor-default"
+                >
+                  {item.label}
+                  <span
+                    aria-hidden
+                    className="text-[10px] font-semibold uppercase tracking-wider border border-border rounded-sm px-1 py-px"
+                  >
+                    Soon
+                  </span>
+                  <span className="sr-only">(coming soon)</span>
+                </span>
+              );
+            }
+
+            if (item.children) {
+              return (
+                <div key={item.href} className="relative group">
+                  <Link
+                    href={item.href}
+                    className={`${navLinkClass} inline-flex items-center gap-1`}
+                  >
+                    {item.label}
+                    <ChevronDown size={14} aria-hidden />
+                  </Link>
+                  <div className="absolute left-0 top-full pt-3 min-w-44 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity">
+                    <ul
+                      role="list"
+                      className="bg-background border border-border rounded shadow-sm py-2"
+                    >
+                      {item.children.map((child) => (
+                        <li key={child.href}>
+                          <Link
+                            href={child.href}
+                            className="block px-4 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+                          >
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <Link key={item.href} href={item.href} className={navLinkClass}>
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <Link
-            href="/apply"
+            href={headerCta.href}
             className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
-            Book a Free Call
+            {headerCta.label}
           </Link>
         </div>
 
-        <MobileNav items={navItems} />
+        <MobileNav items={navItems} cta={headerCta} />
       </div>
     </header>
   );

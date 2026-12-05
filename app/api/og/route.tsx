@@ -29,7 +29,7 @@ export function GET() {
               margin: 0,
             }}
           >
-            PA School Admissions Mentorship
+            Education Beyond the Classroom
           </p>
           <p
             style={{
@@ -50,7 +50,7 @@ export function GET() {
               margin: 0,
             }}
           >
-            Longitudinal mentorship for serious PA school applicants.
+            Learn with purpose. Practice with confidence.
           </p>
         </div>
       </div>

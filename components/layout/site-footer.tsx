@@ -1,6 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { footerLinks } from "@/data/navigation";
+import type { NavItem } from "@/types/content";
+
+function FooterLinkList({ heading, links }: { heading: string; links: NavItem[] }) {
+  return (
+    <div>
+      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
+        {heading}
+      </p>
+      <ul role="list" className="space-y-2.5">
+        {links.map((link) => (
+          <li key={link.href}>
+            {link.comingSoon ? (
+              <span className="text-sm text-muted-foreground/70">
+                {link.label}{" "}
+                <span className="text-xs">(coming soon)</span>
+              </span>
+            ) : (
+              <Link
+                href={link.href}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {link.label}
+              </Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -21,75 +51,27 @@ export function SiteFooter() {
               </p>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Strategic admissions mentorship for serious PA school applicants.
-              Thoughtful guidance at every stage of the journey.
+              Thoughtfully designed educational resources for every stage of
+              your PA education. Learn with purpose. Practice with confidence.
             </p>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-              Mentorship Pathways
-            </p>
-            <ul role="list" className="space-y-2.5">
-              {footerLinks.services.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-              Resources
-            </p>
-            <ul role="list" className="space-y-2.5">
-              {footerLinks.resources.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-4">
-              Legal
-            </p>
-            <ul role="list" className="space-y-2.5">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <FooterLinkList heading="Learning Pathways" links={footerLinks.pathways} />
+          <FooterLinkList heading="Resources" links={footerLinks.resources} />
+          <FooterLinkList heading="Legal" links={footerLinks.legal} />
         </div>
 
         <div className="border-t border-border pt-8 space-y-3">
           <p className="text-xs text-muted-foreground leading-relaxed max-w-3xl">
-            PA Mentor Studio provides educational mentorship and strategic
-            guidance to PA school applicants. This is not a guarantee of
-            admission and does not constitute a promise of outcome. Results are
-            the product of the applicant&apos;s own effort, merit, and individual
-            circumstances. PA Mentor Studio is an independent educational
-            consultancy and is not affiliated with, endorsed by, or sponsored
-            by any university or PA program.{" "}
+            PA Mentor Studio provides supplemental educational resources for
+            physician assistant students and new PAs. Our resources are
+            intended to complement, not replace, the curriculum, instruction,
+            and policies of your PA program, and they do not constitute
+            medical advice or guarantee any academic, examination, or
+            professional outcome. In clinical settings, always follow your
+            program, your preceptors, and current clinical standards. PA
+            Mentor Studio is independent and is not affiliated with, endorsed
+            by, or sponsored by any university or PA program.{" "}
             <Link
               href="/disclaimer"
               className="underline underline-offset-2 hover:text-foreground transition-colors"

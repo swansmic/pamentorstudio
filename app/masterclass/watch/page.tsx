@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { WatchPageEvents, ApplyButton, InAppBrowserBanner } from "./watch-client";
+import Link from "next/link";
+import { WatchPageEvents, InAppBrowserBanner } from "./watch-client";
 
 export const metadata: Metadata = {
   title: "Watch the Masterclass | PA Mentor Studio",
@@ -41,8 +42,8 @@ export default function MasterclassWatchPage() {
           </div>
 
           <p className="text-sm text-muted-foreground mt-6 text-center">
-            Presented by PA Mentor Studio &middot; PA Educator &middot;
-            Admissions Chair
+            Presented by Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)
+            &middot; PA Educator &middot; Admissions Chair
           </p>
         </div>
       </section>
@@ -54,19 +55,18 @@ export default function MasterclassWatchPage() {
             Ready for More
           </p>
           <h2 className="font-heading text-3xl md:text-4xl font-semibold text-foreground leading-tight mb-4">
-            Ready to Take the Next Step?
+            Stay connected.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl mx-auto">
-            Applications for PA Mentor Studio are now open. Build your
-            application with purpose and strategy, guided by an admissions
-            chair who has reviewed more than 3,000 applications and sat on
-            the other side of the table.
+            Receive practical learning strategies, clinical insights, and
+            updates on new educational resources from PA Mentor Studio.
           </p>
-          <ApplyButton />
-          <p className="text-xs text-muted-foreground mt-5">
-            Applications are reviewed individually. Enrollment is limited by
-            design.
-          </p>
+          <Link
+            href="/updates"
+            className="inline-flex items-center justify-center px-8 py-4 bg-primary text-primary-foreground text-sm font-semibold rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            Stay Updated
+          </Link>
         </div>
       </section>
     </>

@@ -15,8 +15,8 @@ interface CtaSectionProps {
 export function CtaSection({
   heading,
   body,
-  ctaLabel = "Book a Free Call",
-  ctaHref = "/apply",
+  ctaLabel = "Stay Updated",
+  ctaHref = "/updates",
   secondaryLabel,
   secondaryHref,
   variant = "default",

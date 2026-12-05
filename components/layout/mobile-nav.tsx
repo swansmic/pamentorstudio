@@ -9,16 +9,17 @@ import type { NavItem } from "@/types/content";
 
 interface MobileNavProps {
   items: NavItem[];
+  cta: { label: string; href: string };
 }
 
-export function MobileNav({ items }: MobileNavProps) {
+export function MobileNav({ items, cta }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
   const close = () => setIsOpen(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -39,18 +40,28 @@ export function MobileNav({ items }: MobileNavProps) {
           <ul role="list" className="flex flex-col py-2">
             {items.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  className={cn(
-                    "block px-6 py-3 text-sm font-medium transition-colors hover:text-primary hover:bg-muted",
-                    pathname === item.href || pathname.startsWith(item.href + "/")
-                      ? "text-primary"
-                      : "text-foreground"
-                  )}
-                >
-                  {item.label}
-                </Link>
+                {item.comingSoon ? (
+                  <span className="flex items-center gap-2 px-6 py-3 text-sm font-medium text-muted-foreground">
+                    {item.label}
+                    <span className="text-[10px] font-semibold uppercase tracking-wider border border-border rounded-sm px-1 py-px">
+                      Coming soon
+                    </span>
+                  </span>
+                ) : (
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    className={cn(
+                      "block px-6 py-3 text-sm font-medium transition-colors hover:text-primary hover:bg-muted",
+                      pathname === item.href ||
+                        (item.href !== "/" && pathname.startsWith(item.href + "/"))
+                        ? "text-primary"
+                        : "text-foreground"
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                )}
                 {item.children && (
                   <ul role="list" className="bg-muted/40">
                     {item.children.map((child) => (
@@ -75,11 +86,11 @@ export function MobileNav({ items }: MobileNavProps) {
             ))}
             <li className="px-6 py-4">
               <Link
-                href="/apply"
+                href={cta.href}
                 onClick={close}
                 className="block w-full text-center py-2.5 px-4 bg-primary text-primary-foreground text-sm font-medium rounded hover:bg-primary/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
               >
-                Book a Free Call
+                {cta.label}
               </Link>
             </li>
           </ul>

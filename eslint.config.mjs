@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archived page versions kept for reference only.
+    "archive/**",
   ]),
 ]);
 

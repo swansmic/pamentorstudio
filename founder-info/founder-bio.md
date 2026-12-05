@@ -2,8 +2,13 @@
 
 This file holds founder-identifying content that was removed from the public
 website on 2026-09-14. It is kept here for reference (e.g. media kit, future
-press, re-adding later) but is intentionally **not** imported or rendered by
-any page in `app/`.
+press). It is not imported by any page in `app/`.
+
+**Update 2026-12-05:** the founder's name, credentials, and speaking
+engagements are approved for the public site again and now appear on the
+homepage, `/about`, `/updates`, `/masterclass/watch`, and the `/privacy` and
+`/terms` contact blocks. The admissions-specific bio text below is still not
+used, because the site now focuses on educational resources.
 
 ## Full name & credentials
 Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)

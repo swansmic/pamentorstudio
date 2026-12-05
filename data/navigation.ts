@@ -1,39 +1,38 @@
 import type { NavItem } from "@/types/content";
+import { learningPathways } from "@/data/pathways";
+
+const pathwayLinks: NavItem[] = learningPathways.map((p) => ({
+  label: p.name,
+  href: p.href,
+}));
 
 export const navItems: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Shop Resources", href: "/shop", comingSoon: true },
   {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "1-Year Mentorship", href: "/services/1-year" },
-      { label: "2-Year Mentorship", href: "/services/2-year" },
-      { label: "3-Year Mentorship", href: "/services/3-year" },
-    ],
+    label: "Learning Pathways",
+    href: "/#pathways",
+    children: pathwayLinks,
   },
-  { label: "About", href: "/about" },
+  { label: "Free Resources", href: "/free-resources", comingSoon: true },
   { label: "Blog", href: "/blog" },
-  { label: "Student Q&A", href: "/student-qa" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Stay Updated", href: "/updates" },
+  { label: "About", href: "/about" },
 ];
 
+export const headerCta = { label: "Stay Updated", href: "/updates" };
+
 export const footerLinks = {
-  services: [
-    { label: "1-Year Mentorship", href: "/services/1-year" },
-    { label: "2-Year Mentorship", href: "/services/2-year" },
-    { label: "3-Year Mentorship", href: "/services/3-year" },
-    { label: "Services Overview", href: "/services" },
-  ],
+  pathways: pathwayLinks,
   resources: [
+    { label: "Shop Resources", href: "/shop", comingSoon: true },
+    { label: "Free Resources", href: "/free-resources", comingSoon: true },
     { label: "Blog", href: "/blog" },
-    { label: "Student Q&A", href: "/student-qa" },
-    { label: "FAQ", href: "/faq" },
     { label: "About", href: "/about" },
     { label: "Stay Updated", href: "/updates" },
-  ],
+  ] satisfies NavItem[],
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
     { label: "Disclaimer", href: "/disclaimer" },
-  ],
+  ] satisfies NavItem[],
 };

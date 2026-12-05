@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { learningPathways } from "@/data/pathways";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
+
+const VALID_STAGES = new Set(learningPathways.map((p) => p.slug));
 
 function trim(v: unknown): string {
   return typeof v === "string" ? v.trim() : "";
@@ -58,21 +61,23 @@ function buildSubscriberHtml(firstName: string): string {
       Hi ${escapedFirst},
     </p>
     <p style="font-size:16px;line-height:1.7;margin:0 0 20px;">
-      Thanks for signing up to stay updated. You will hear from us
-      periodically with admissions insights, application timing guidance,
-      and updates that are relevant to your PA journey.
+      Thanks for signing up to stay updated. You will hear from me
+      periodically with practical learning strategies, clinical insights,
+      and updates on new educational resources designed to support your
+      PA journey.
     </p>
     <p style="font-size:16px;line-height:1.7;margin:0 0 32px;">
-      We&rsquo;re glad to have you here.
+      I&rsquo;m glad to have you here.
     </p>
 
     <p style="font-size:15px;line-height:1.75;margin:0 0 4px;">Warmly,</p>
-    <p style="font-size:15px;font-weight:600;margin:0;">The PA Mentor Studio Team</p>
+    <p style="font-size:15px;font-weight:600;margin:0 0 2px;">Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)</p>
+    <p style="font-size:13px;color:#888;margin:0;">Founder, PA Mentor Studio</p>
   </div>
 
   <div style="background:#f5f4f0;border-top:1px solid #e5e7eb;padding:20px 32px;">
     <p style="font-size:11px;color:#aaa;line-height:1.6;margin:0;">
-      You received this email because you signed up for admissions updates at
+      You received this email because you signed up for updates at
       pamentorstudio.com. If you did not sign up, you can disregard this message.
     </p>
   </div>
@@ -85,17 +90,18 @@ function buildSubscriberText(firstName: string): string {
   return [
     `Hi ${firstName},`,
     "",
-    "Thanks for signing up to stay updated. You will hear from us periodically",
-    "with admissions insights, application timing guidance, and updates that",
-    "are relevant to your PA journey.",
+    "Thanks for signing up to stay updated. You will hear from me periodically",
+    "with practical learning strategies, clinical insights, and updates on new",
+    "educational resources designed to support your PA journey.",
     "",
-    "We're glad to have you here.",
+    "I'm glad to have you here.",
     "",
     "Warmly,",
-    "The PA Mentor Studio Team",
+    "Dr. Michelle Strange, DMSc, PA-C, RDCS (AE)(PE)",
+    "Founder, PA Mentor Studio",
     "",
     "---",
-    "You received this email because you signed up for admissions updates at pamentorstudio.com.",
+    "You received this email because you signed up for updates at pamentorstudio.com.",
   ].join("\n");
 }
 
@@ -127,6 +133,10 @@ export async function POST(request: Request) {
 
   const firstName = trim(raw.firstName);
   const email = trim(raw.email);
+  // Optional educational stage from the homepage form. Captured for future
+  // list segmentation; not yet sent to Kit or included in any email.
+  const rawStage = trim(raw.stage);
+  const stage = VALID_STAGES.has(rawStage) ? rawStage : undefined;
 
   if (!firstName || !email) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -141,7 +151,7 @@ export async function POST(request: Request) {
   const toEmail = process.env.APPLICATION_NOTIFICATION_EMAIL;
   const hasResend = !!(process.env.RESEND_API_KEY && fromEmail && toEmail);
 
-  console.log("[Subscribe] New subscriber:", { firstName, email, timestamp });
+  console.log("[Subscribe] New subscriber:", { firstName, email, stage, timestamp });
 
   if (!hasResend) {
     console.warn("[Subscribe] Resend env vars not configured — skipping all email sends");
